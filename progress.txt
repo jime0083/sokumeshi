@@ -177,11 +177,12 @@ Phase 3: 不具合修正
               (4) 見出し・画像の見た目は現状と同じ
     ※完了(2026-11-28): security指摘なし・レビューPASS(Emulator+Chromeヘッドレスで PNG/JPEG 名刺表示・存在しないIDの文言・AASA 404・sokumeishi:// 0件・本番トップと public/index.html 完全一致・54 tests/22 rules/typecheck/lint 緑)
 
-[ ] 3-7 本番 Hosting 反映の確認(読み取りのみ)
+[x] 3-7 本番 Hosting 反映の確認(読み取りのみ)
     ※開始前確認: manual-work W3(Hosting の本番デプロイ)完了必須
     完了条件: (1) /c/存在しないID で「名刺が見つかりませんでした。」が表示 (2) /.well-known/apple-app-site-association が 404、
               または Firebase 側の空の AASA(details が空)であること(2026-11-28 変更・P-016)
               (3) / が現在と同じ Firebase 初期ページ (4) 書き込みをしていない
+    ※完了(2026-11-28): レビューPASS(存在しないIDで文言表示・空AASA(P-016で許容)・トップが public/index.html と一致・配信中 link.html に sokumeishi:// と tip 行なし・既存名刺の表裏表示を確認・GETのみ)
 
 [ ] 3-8 言語設定の保持と templates 画面の英訳
     内容: 選択言語の AsyncStorage 保存・起動時復元(§3.3)。templates のテンプレート名を翻訳キー化

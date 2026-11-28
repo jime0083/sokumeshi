@@ -32,3 +32,4 @@ database-debug.log
 # Xcode user state
 *.xcuserstate
 xcuserdata/
+.firebase/
