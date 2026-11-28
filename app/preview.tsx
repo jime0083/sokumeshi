@@ -9,7 +9,7 @@ import { useRouter } from 'expo-router';
 import CardPreview from '@/components/CardPreview';
 import { useCardStore } from '@/src/store/cardStore';
 import { saveCardImagesAndMeta } from '@/src/services/storage';
-import { ImageTooLargeError, IMAGE_TOO_LARGE_MESSAGE } from '@/src/services/cardImage';
+import { ImageTooLargeError } from '@/src/services/cardImage';
 // Dynamic Links 非推奨のため、Firebase Hosting のURLを直接QR化します
 import { ensureAnonymousAuth } from '@/src/services/firebase';
 import { setSavedCardMeta, getSavedCardMeta } from '@/src/services/saved';
@@ -42,7 +42,7 @@ export default function PreviewScreen() {
 
   const onSaveFirebase = async () => {
     if (!draft.templateId || !draft.orientation) {
-      Alert.alert('エラー', 'テンプレートが選択されていません');
+      Alert.alert(t('preview.alerts.errorTitle'), t('preview.alerts.noTemplate'));
       return;
     }
     try {
@@ -58,7 +58,7 @@ export default function PreviewScreen() {
       
       if (!frontBase64 || !backBase64) {
         console.error('[エラー] キャプチャ失敗');
-        throw new Error('画像のキャプチャに失敗しました');
+        throw new Error(t('preview.alerts.captureFailed'));
       }
       console.log('[成功] 画像キャプチャ完了');
       
@@ -98,16 +98,16 @@ export default function PreviewScreen() {
       await setSavedCardMeta(saved);
       console.log('[保存完了] ローカルストレージに保存完了');
       
-      Alert.alert('保存完了', 'Firebaseにアップロードしました');
+      Alert.alert(t('preview.alerts.savedTitle'), t('preview.alerts.savedMessage'));
     } catch (e: any) {
       console.error('[保存エラー]', e);
       console.error('[エラー詳細] name:', e.name);
       console.error('[エラー詳細] message:', e.message);
       console.error('[エラー詳細] stack:', e.stack);
       if (e instanceof ImageTooLargeError) {
-        Alert.alert('エラー', IMAGE_TOO_LARGE_MESSAGE);
+        Alert.alert(t('preview.alerts.errorTitle'), t('preview.alerts.imageTooLarge'));
       } else {
-        Alert.alert('エラー', `Firebase: Error (${e.code || e.name}).\n${e.message}`);
+        Alert.alert(t('preview.alerts.errorTitle'), `Firebase: Error (${e.code || e.name}).\n${e.message}`);
       }
     } finally {
       setSaving(false);
@@ -118,7 +118,7 @@ export default function PreviewScreen() {
     try {
       const { status } = await MediaLibrary.requestPermissionsAsync();
       if (status !== 'granted') {
-        Alert.alert('権限エラー', '設定アプリから写真へのアクセスを許可してください。');
+        Alert.alert(t('preview.alerts.permissionErrorTitle'), t('preview.alerts.permissionErrorMessage'));
         return;
       }
 
@@ -135,7 +135,7 @@ export default function PreviewScreen() {
       });
 
       if (!frontBase64 && !backBase64) {
-        Alert.alert('エラー', '画像のキャプチャに失敗しました。');
+        Alert.alert(t('preview.alerts.errorTitle'), t('preview.alerts.captureFailedAlbum'));
         return;
       }
 
@@ -161,10 +161,10 @@ export default function PreviewScreen() {
         await Promise.all(tasks);
       }
 
-      Alert.alert('保存しました', '名刺画像をカメラロールに保存しました。');
+      Alert.alert(t('preview.alerts.albumSavedTitle'), t('preview.alerts.albumSavedMessage'));
     } catch (e) {
       console.error('[アルバム保存エラー]', e);
-      Alert.alert('エラー', '画像の保存に失敗しました。');
+      Alert.alert(t('preview.alerts.errorTitle'), t('preview.alerts.albumSaveFailed'));
     }
   };
 
@@ -179,7 +179,7 @@ export default function PreviewScreen() {
 
       <View style={{ alignItems: 'center', marginTop: 12 }}>
         {shortUrl ? <QRCode value={shortUrl} size={200} /> : <View style={{ width: 200, height: 200, backgroundColor: '#eee' }} />}
-        <Text style={{ marginTop: 8 }}>名刺QRコード(QRコードは保存ボタンタップ後に生成されます)</Text>
+        <Text style={{ marginTop: 8 }}>{t('preview.qrDescription')}</Text>
       </View>
 
       {/* 編集ボタンをQRの下に配置し、テンプレート選択へ */}
@@ -234,12 +234,12 @@ export default function PreviewScreen() {
 
       {/* 保存ボタンの順番：上にFirebase保存（→QR生成）、下にスマホ保存 */}
       <Pressable onPress={onSaveFirebase} disabled={saving} style={{ marginTop: 24, backgroundColor: '#43a047', padding: 14, borderRadius: 10 }}>
-        <Text style={{ textAlign: 'center', color: '#fff' }}>{saving ? '保存中...' : '保存'}</Text>
+        <Text style={{ textAlign: 'center', color: '#fff' }}>{saving ? t('preview.saving') : t('preview.save')}</Text>
         </Pressable>
 
       <View style={{ flexDirection: 'row', gap: 12, marginTop: 12 }}>
         <Pressable onPress={onSaveToAlbum} style={{ flex: 1, backgroundColor: '#1e88e5', padding: 14, borderRadius: 10 }}>
-          <Text style={{ textAlign: 'center', color: '#fff' }}>画像にしてスマホに保存</Text>
+          <Text style={{ textAlign: 'center', color: '#fff' }}>{t('preview.saveToAlbum')}</Text>
         </Pressable>
       </View>
     </ScrollView>

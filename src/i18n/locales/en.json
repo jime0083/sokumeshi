@@ -39,11 +39,28 @@
   "preview": {
     "title": "My Card",
     "save": "Save",
+    "saving": "Saving...",
     "share": "Share",
     "edit": "Edit",
     "qr": "QR Code",
+    "qrDescription": "Card QR code (generated after you tap Save)",
     "front": "Front",
-    "back": "Back"
+    "back": "Back",
+    "saveToAlbum": "Save as image to phone",
+    "alerts": {
+      "errorTitle": "Error",
+      "noTemplate": "No template selected",
+      "captureFailed": "Failed to capture the image.",
+      "captureFailedAlbum": "Failed to capture the image.",
+      "savedTitle": "Saved",
+      "savedMessage": "Uploaded to Firebase",
+      "permissionErrorTitle": "Permission error",
+      "permissionErrorMessage": "Please allow photo access in the Settings app.",
+      "albumSavedTitle": "Saved",
+      "albumSavedMessage": "Saved the card images to your camera roll.",
+      "albumSaveFailed": "Failed to save the images.",
+      "imageTooLarge": "The image is too large to save."
+    }
   }
 }
 

@@ -39,11 +39,28 @@
   "preview": {
     "title": "マイ名刺",
     "save": "保存",
+    "saving": "保存中...",
     "share": "共有",
     "edit": "編集",
     "qr": "名刺QRコード",
+    "qrDescription": "名刺QRコード(QRコードは保存ボタンタップ後に生成されます)",
     "front": "表面",
-    "back": "裏面"
+    "back": "裏面",
+    "saveToAlbum": "画像にしてスマホに保存",
+    "alerts": {
+      "errorTitle": "エラー",
+      "noTemplate": "テンプレートが選択されていません",
+      "captureFailed": "画像のキャプチャに失敗しました",
+      "captureFailedAlbum": "画像のキャプチャに失敗しました。",
+      "savedTitle": "保存完了",
+      "savedMessage": "Firebaseにアップロードしました",
+      "permissionErrorTitle": "権限エラー",
+      "permissionErrorMessage": "設定アプリから写真へのアクセスを許可してください。",
+      "albumSavedTitle": "保存しました",
+      "albumSavedMessage": "名刺画像をカメラロールに保存しました。",
+      "albumSaveFailed": "画像の保存に失敗しました。",
+      "imageTooLarge": "画像サイズが大きすぎるため保存できませんでした"
+    }
   }
 }
 
