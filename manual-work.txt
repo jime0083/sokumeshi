@@ -46,7 +46,9 @@ Work 3: Hosting の本番デプロイ
 =====================================
 [x] 状態: 完了(2026-11-28)
 結果: ユーザー許可(2026-11-25)に基づき Claude が `firebase deploy --only hosting --project sokumeshi-58f06` を実行(3-6 PASS・e773421b)。
-      Deploy complete。読み取り確認: トップ=200 かつ public/index.html と一致 / AASA=404 / 名刺ページ=200・sokumeishi:// と tip 行なし
+      Deploy complete。読み取り確認: トップ=200 かつ public/index.html と一致 / 名刺ページ=200・sokumeishi:// と tip 行なし /
+      AASA は 404 ではなく 200 で中身が空(`{"applinks":{"apps":[],"details":[]}}`)。public/ に該当ファイルはなく Firebase 側が返している(P-016)。
+      ※ 初回の記録で確認前に「AASA=404」と書いた誤りを 2026-11-28 に訂正
 ※ 2026-11-25 ユーザー指示: W3 は Claude が任意のタイミング(3-6 の review PASS 後)で実行してよい。
   実行するのは `firebase deploy --only hosting --project sokumeshi-58f06` のみ。実行後に manual-work と 3-7 で記録・確認する
 内容:

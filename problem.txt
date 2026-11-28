@@ -188,3 +188,16 @@
 - 原因調査: (4-3b で実施)
 - 特定した原因: (調査中)
 - 切り出したタスク: 4-3b(調査)
+
+## P-016: 本番 Hosting の /.well-known/apple-app-site-association が 404 にならない
+- 記録日: 2026-11-28
+- 状態: 仕様確認中
+- 発生箇所: 本番 Hosting(W3 デプロイ後の読み取り確認で発見)
+- 問題内容:
+  想定した動き: requirements.md §3.2「AASA は公開しない」により 404
+  実際の動き: 200 で `{"applinks":{"apps":[],"details":[]}}` を返す(cache-control: private, no-store / x-cache: MISS。キャッシュ回避の URL でも 200)
+- 原因調査: public/ には .well-known がなく(public/ は 404.html・index.html・link.html のみ)、firebase.json の rewrites も /c/** のみ。
+  返る内容も旧ファイル(appID が TEAMID)とは異なる空の定義。リポジトリ側から配信しているものではない
+- 特定した原因: リポジトリ外(Firebase Hosting 側)が自動で返している空の AASA と判断(Firebase 側の仕組みの詳細は未確認)
+- 影響: details が空のため、どのアプリとも関連付けられず Universal Links は動かない。§3.2 の目的(アプリを開かず Web 表示に一本化)は満たしている
+- 切り出したタスク: なし(ユーザーに仕様の扱いを確認中)
