@@ -173,6 +173,8 @@
 ### 7.3 iOS 設定(2026-11-23 決定)
 - `NSAllowsArbitraryLoads` と HTTP 例外ドメイン設定を削除(全通信 HTTPS)
 - 未使用の `NSCameraUsageDescription` / `NSMicrophoneUsageDescription` を削除
+- 「画像にしてスマホに保存」で求める写真の権限は、追加(保存)だけにする(MediaLibrary の writeOnly 相当。2026-11-28 決定)。
+  保存時のダイアログは NSPhotoLibraryAddUsageDescription の文言になる。写真選択(プロフィール写真)は従来どおり
 - 権限文言(InfoPlist.strings で日英):
   - NSPhotoLibraryUsageDescription: ja「名刺に載せるプロフィール写真を選ぶために写真ライブラリにアクセスします。」/ en「Used to choose a profile photo for your business card.」
   - NSPhotoLibraryAddUsageDescription: ja「作成した名刺画像を写真ライブラリに保存するために使用します。」/ en「Used to save your business card images to your photo library.」

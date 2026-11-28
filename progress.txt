@@ -222,6 +222,14 @@ Phase 4: iOS 設定・プライバシー・品質
     完了条件: (1) 職業未選択で saveCardImagesAndMeta に渡る personalInfo に jobTitle キーがない画面テスト (2) 職業選択済みなら jobTitle が送られるテスト
               (3) Emulator 接続のシミュレータで職業未選択のまま保存が成功する (4) typecheck/test 緑、test:rules 緑
 
+[ ] 4-1c 保存時の写真権限を追加だけにする(2026-11-28 決定)
+    ※開始前確認: 4-1b 完了後(どちらも app/preview.tsx を変更するため順番に行う)
+    内容: app/preview.tsx の onSaveToAlbum の MediaLibrary.requestPermissionsAsync を、写真の追加だけを求める形(expo-media-library の
+          writeOnly 引数など。使える API を node_modules の型定義で確認する)にする。権限が拒否されたときの既存アラートは変えない。画面・文言は変えない
+    完了条件: (1) 保存時に追加だけの権限を求めるユニット/画面テスト (2) シミュレータ(日本語設定・権限リセット後)で保存時のダイアログが
+              「作成した名刺画像を写真ライブラリに保存するために使用します。」になる(スクリーンショット) (3) カメラロールに PNG が保存される
+              (4) 権限拒否時は既存の権限エラーアラート (5) typecheck/test 緑
+
 [ ] 4-2 PrivacyInfo.xcprivacy の収集データ更新
     内容: §7.3 の収集データ5種(App Functionality・トラッキングなし・linked)を NSPrivacyCollectedDataTypes に記載(2026-11-25 メールアドレス追加で5種)
     完了条件: (1) plutil -lint が OK (2) 5種が記載 (3) シミュレータビルド成功
