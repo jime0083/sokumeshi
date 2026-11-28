@@ -215,3 +215,17 @@
 - 切り出したタスク: なし(仕様変更で対応)
 - 解決日: 2026-11-28
 - 解決内容: ユーザー決定により、Firebase 側が返す空の AASA は許容する。requirements.md §3.2 と 3-7 の完了条件を更新
+
+## P-017: 職業を選ばずに保存すると保存に失敗する(3-4 で混入した退行)
+- 記録日: 2026-11-28
+- 状態: 修正中
+- 発生箇所: app/preview.tsx:89(4-1 のレビューで、実装担当のビルドログから発見)
+- 問題内容:
+  想定した動き: 職業未選択でも名刺を保存できる(v1.03 と同じ)
+  実際の動き: 「FirebaseError: Function setDoc() called with invalid data. Unsupported field value: undefined (found in field personalInfo.jobTitle)」で保存に失敗する
+- 再現手順:
+  1. 表面で職業を選ばずに裏面→名刺作成→保存を押す
+- 原因調査: `git log -S jobTitle -- app/preview.tsx` で、3-4(4209efd3)が送信する personalInfo を `{ nameJa, nameEn, jobTitle: draft.personalInfo.jobTitle }` と明示的に組み立てる形に変えたことを確認。
+  未選択だと jobTitle は undefined のまま送られ、Firestore JS SDK(ignoreUndefinedProperties 未設定)が拒否する。v1.03 は draft.personalInfo をそのまま送っており、未選択ならキー自体がなかった
+- 特定した原因: 3-4 で profileImage を除外する際、jobTitle を undefined のまま明示代入した(テストは職業選択済みのケースしか見ていなかった)
+- 切り出したタスク: 4-1b

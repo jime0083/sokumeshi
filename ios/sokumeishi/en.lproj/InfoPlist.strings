@@ -1,0 +1,3 @@
+/* Localized permission strings (en) */
+NSPhotoLibraryUsageDescription = "Used to choose a profile photo for your business card.";
+NSPhotoLibraryAddUsageDescription = "Used to save your business card images to your photo library.";

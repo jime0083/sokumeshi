@@ -209,11 +209,18 @@ Phase 3: 不具合修正
 Phase 4: iOS 設定・プライバシー・品質
 =====================================
 
-[ ] 4-1 Info.plist と権限文言の整理
+[x] 4-1 Info.plist と権限文言の整理
     内容: §7.3 のとおり ATS 例外・カメラ/マイク権限を削除し、ja.lproj / en.lproj の InfoPlist.strings を Xcode プロジェクトに追加。
           app.json(newArchEnabled: true、ios.infoPlist)を ios/ と揃える
     完了条件: (1) Info.plist に NSAllowsArbitraryLoads・Camera・Microphone がない (2) シミュレータで写真選択・保存の権限ダイアログが
               日本語設定で ja 文言(スクリーンショット) (3) Emulator 接続で保存が成功(通信が壊れていない) (4) ビルド成功
+    ※完了(2026-11-28): レビューPASS(ATS例外・カメラ/マイク削除・ja/en InfoPlist.strings が§7.3と一致・plutil OK・xcodebuild 成功で .app に同梱・日本語ダイアログとEmulator保存のスクリーンショット確認)
+
+[ ] 4-1b 職業未選択で保存できない不具合の修正(P-017)
+    内容: app/preview.tsx の保存メタの personalInfo で、jobTitle が未選択(undefined)のときはキーを含めない(undefined を Firestore に渡さない)。
+          nameJa / nameEn / 選択済みの jobTitle の送信は変えない。画面・文言は変えない
+    完了条件: (1) 職業未選択で saveCardImagesAndMeta に渡る personalInfo に jobTitle キーがない画面テスト (2) 職業選択済みなら jobTitle が送られるテスト
+              (3) Emulator 接続のシミュレータで職業未選択のまま保存が成功する (4) typecheck/test 緑、test:rules 緑
 
 [ ] 4-2 PrivacyInfo.xcprivacy の収集データ更新
     内容: §7.3 の収集データ5種(App Functionality・トラッキングなし・linked)を NSPrivacyCollectedDataTypes に記載(2026-11-25 メールアドレス追加で5種)

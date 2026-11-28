@@ -7,12 +7,14 @@
     "icon": "assets/images/icons/social/app-icon.png",
     "scheme": "sokumeishi",
     "userInterfaceStyle": "automatic",
-    "newArchEnabled": false,
+    "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.yourdomain.sokumeishi",
       "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSPhotoLibraryUsageDescription": "Used to choose a profile photo for your business card.",
+        "NSPhotoLibraryAddUsageDescription": "Used to save your business card images to your photo library."
       }
     },
     "plugins": [
