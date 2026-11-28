@@ -48,7 +48,8 @@
 - 名刺が存在しない場合: 「名刺が見つかりませんでした。」(現状どおり)
 - 画像形式: `data:image/png;base64,...`(既存データ)と `data:image/jpeg;base64,...`(v1.04以降)の両方を表示できること
 - 開発時(hostname が localhost / 127.0.0.1)は Firestore Emulator に接続する
-- Universal Links / AASA は使わない。`/.well-known/apple-app-site-association` は公開しない
+- Universal Links / AASA は使わない。リポジトリ(public/)からは `/.well-known/apple-app-site-association` を公開しない。
+  Firebase Hosting 側が返す空の AASA(`{"applinks":{"apps":[],"details":[]}}`。どのアプリとも関連付かない)は許容する(2026-11-28 決定・P-016)
 - Hosting トップページ `/` は**対象外**。デプロイ後も現在と同じ内容(Firebase 初期ページ)が表示されること
 
 ### 3.3 文言の英訳(2026-11-23 決定)

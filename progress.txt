@@ -179,7 +179,8 @@ Phase 3: 不具合修正
 
 [ ] 3-7 本番 Hosting 反映の確認(読み取りのみ)
     ※開始前確認: manual-work W3(Hosting の本番デプロイ)完了必須
-    完了条件: (1) /c/存在しないID で「名刺が見つかりませんでした。」が表示 (2) /.well-known/apple-app-site-association が 404
+    完了条件: (1) /c/存在しないID で「名刺が見つかりませんでした。」が表示 (2) /.well-known/apple-app-site-association が 404、
+              または Firebase 側の空の AASA(details が空)であること(2026-11-28 変更・P-016)
               (3) / が現在と同じ Firebase 初期ページ (4) 書き込みをしていない
 
 [ ] 3-8 言語設定の保持と templates 画面の英訳
