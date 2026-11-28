@@ -28,10 +28,10 @@ jest.mock('expo-image-picker', () => ({
 }));
 
 describe('front profile image picking', () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     useCardStore.getState().reset();
-    initializeI18n();
-    i18n.changeLanguage('ja');
+    await initializeI18n();
+    await i18n.changeLanguage('ja');
     mockGetInfoAsync.mockClear();
     mockMakeDirectoryAsync.mockClear();
     mockCopyAsync.mockClear();

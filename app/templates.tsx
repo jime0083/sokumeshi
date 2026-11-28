@@ -1,44 +1,38 @@
 import { View, Text, Pressable, ScrollView, Image, Modal } from 'react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import i18n from '@/src/i18n';
+import i18n, { persistLanguage } from '@/src/i18n';
 import { useRouter } from 'expo-router';
 import { useCardStore } from '@/src/store/cardStore';
 
 const templates = [
   {
     id: 'template_01',
-    name: 'テンプレート1',
     orientation: 'vertical' as const,
     image: require('@/assets/images/templates/vertical/1.png'),
   },
   {
     id: 'template_02',
-    name: 'テンプレート2',
     orientation: 'vertical' as const,
     image: require('@/assets/images/templates/vertical/2.png'),
   },
   {
     id: 'template_03',
-    name: 'テンプレート3',
     orientation: 'vertical' as const,
     image: require('@/assets/images/templates/vertical/3.png'),
   },
   {
     id: 'template_04',
-    name: 'テンプレート4',
     orientation: 'horizontal' as const,
     image: require('@/assets/images/templates/horizontal/4.png'),
   },
   {
     id: 'template_05',
-    name: 'テンプレート5',
     orientation: 'horizontal' as const,
     image: require('@/assets/images/templates/horizontal/5.png'),
   },
   {
     id: 'template_06',
-    name: 'テンプレート6',
     orientation: 'horizontal' as const,
     image: require('@/assets/images/templates/horizontal/6.png'),
   },
@@ -84,7 +78,9 @@ export default function TemplateSelectScreen() {
               <View style={wrapperStyle}>
                 <Image source={tpl.image} style={imgStyle as any} />
               </View>
-              <Text style={{ marginTop: 8, marginLeft: 4, fontWeight: '600' }}>{tpl.name}</Text>
+              <Text style={{ marginTop: 8, marginLeft: 4, fontWeight: '600' }}>
+                {t('templateSelect.templateName', { number: idx + 1 })}
+              </Text>
             </Pressable>
           );
         })}
@@ -93,11 +89,11 @@ export default function TemplateSelectScreen() {
       <Modal visible={langModal} transparent animationType="fade" onRequestClose={() => setLangModal(false)}>
         <Pressable onPress={() => setLangModal(false)} style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.3)', justifyContent: 'center', alignItems: 'center', padding: 24 }}>
           <View style={{ width: 260, backgroundColor: '#fff', borderRadius: 12, overflow: 'hidden' }}>
-            <Pressable onPress={() => { i18n.changeLanguage('ja'); setLangModal(false); }} style={{ paddingVertical: 14, paddingHorizontal: 16 }}>
+            <Pressable onPress={() => { i18n.changeLanguage('ja'); persistLanguage('ja'); setLangModal(false); }} style={{ paddingVertical: 14, paddingHorizontal: 16 }}>
               <Text style={{ fontSize: 16 }}>日本語</Text>
             </Pressable>
             <View style={{ height: 1, backgroundColor: '#eee' }} />
-            <Pressable onPress={() => { i18n.changeLanguage('en'); setLangModal(false); }} style={{ paddingVertical: 14, paddingHorizontal: 16 }}>
+            <Pressable onPress={() => { i18n.changeLanguage('en'); persistLanguage('en'); setLangModal(false); }} style={{ paddingVertical: 14, paddingHorizontal: 16 }}>
               <Text style={{ fontSize: 16 }}>English</Text>
             </Pressable>
           </View>

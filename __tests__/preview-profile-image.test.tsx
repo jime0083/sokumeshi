@@ -28,10 +28,10 @@ jest.mock('@/src/services/saved', () => ({
 }));
 
 describe('preview screen save meta', () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     useCardStore.getState().reset();
-    initializeI18n();
-    i18n.changeLanguage('ja');
+    await initializeI18n();
+    await i18n.changeLanguage('ja');
     (saveCardImagesAndMeta as jest.Mock).mockClear();
   });
 

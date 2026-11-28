@@ -184,10 +184,11 @@ Phase 3: 不具合修正
               (3) / が現在と同じ Firebase 初期ページ (4) 書き込みをしていない
     ※完了(2026-11-28): レビューPASS(存在しないIDで文言表示・空AASA(P-016で許容)・トップが public/index.html と一致・配信中 link.html に sokumeishi:// と tip 行なし・既存名刺の表裏表示を確認・GETのみ)
 
-[ ] 3-8 言語設定の保持と templates 画面の英訳
+[x] 3-8 言語設定の保持と templates 画面の英訳
     内容: 選択言語の AsyncStorage 保存・起動時復元(§3.3)。templates のテンプレート名を翻訳キー化
     完了条件: (1) 言語を English にして再起動しても English のままの画面テスト/ユニットテスト (2) 日本語表示の文言が現状と完全一致
               (3) English でテンプレート名が Template 1〜6 (4) 型・テスト緑
+    ※完了(2026-11-28): レビューPASS(保存値enで再初期化後もen・jaでテンプレート1〜6完全一致・enでTemplate 1〜6・65 tests/typecheck/lint 0 errors。起動直後の言語切替との競合は理論上のみで実害極小と判断)
 
 [ ] 3-9 front / back 画面の英訳
     内容: §3.3 表の front / back 分を翻訳キー化

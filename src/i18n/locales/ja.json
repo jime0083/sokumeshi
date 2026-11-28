@@ -8,7 +8,8 @@
   "templateSelect": {
     "title": "テンプレート選択",
     "vertical": "縦型",
-    "horizontal": "横型"
+    "horizontal": "横型",
+    "templateName": "テンプレート{{number}}"
   },
   "frontForm": {
     "title": "表面",

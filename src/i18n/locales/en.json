@@ -8,7 +8,8 @@
   "templateSelect": {
     "title": "Choose Template",
     "vertical": "Vertical",
-    "horizontal": "Horizontal"
+    "horizontal": "Horizontal",
+    "templateName": "Template {{number}}"
   },
   "frontForm": {
     "title": "Front",

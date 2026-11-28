@@ -27,7 +27,7 @@ jest.mock('expo-image-picker', () => ({
 describe('navigation', () => {
   beforeEach(async () => {
     useCardStore.getState().reset();
-    initializeI18n();
+    await initializeI18n();
     await i18n.changeLanguage('ja');
   });
 

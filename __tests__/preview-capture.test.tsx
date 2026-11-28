@@ -52,10 +52,10 @@ function goToPreview() {
 }
 
 describe('preview screen capture options', () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     useCardStore.getState().reset();
-    initializeI18n();
-    i18n.changeLanguage('ja');
+    await initializeI18n();
+    await i18n.changeLanguage('ja');
     mockCaptureRef.mockClear();
     (saveCardImagesAndMeta as jest.Mock).mockClear();
   });
