@@ -223,10 +223,17 @@ Phase 4: iOS 設定・プライバシー・品質
     内容: app/ src/ components/ の console.* と LogBox.ignoreAllLogs を削除(エラー時の動作は変えない)
     完了条件: (1) grep で console. が0件 (2) LogBox.ignoreAllLogs が0件 (3) 型・lint・テスト緑
 
-[ ] 4-3b [調査] Metro の ENOENT 警告の原因調査(30分)(P-015)
+[x] 4-3b [調査] Metro の ENOENT 警告の原因調査(30分)(P-015)
     内容: 開発時の Metro ログに出る `ENOENT ... scandir '.../.%2Fassets%2Fimages%2Ftemplates%2Fvertical'`(horizontal も)の原因を調べ、
           リリースビルドに影響があるか(画像が欠けるか)を判断して報告する。コードは変更しない
     完了条件: (1) 原因の特定と根拠 (2) リリースビルドへの影響有無の判断と根拠 (3) 修正が必要ならタスク案 (4) リポジトリに変更が残っていない
+    ※完了(2026-11-28): レビューPASS(原因をソース4箇所・metro.log で裏取り・裏1/裏3 は白一色/裏4 は黒一色・export に3画像がバイト一致で同梱・repo clean)
+
+[ ] 4-3c 非 ASCII 名のテンプレート画像のリネーム(P-015)
+    内容: assets/images/templates/vertical/裏1.png → back1.png、horizontal/裏3.png → back3.png、horizontal/裏4.png → back4.png に
+          git mv(中身は変えない)し、src/components/templates/TemplateSet.tsx の require 3箇所を更新する。他の差分は作らない
+    完了条件: (1) 3ファイルがリネームされバイト内容が不変 (2) 差分が require の更新のみ (3) Metro+Emulator 接続のシミュレータで
+              テンプレート1・5 の裏面を表示し ENOENT が出ずテンプレート5の背景が黒 (4) 6テンプレートの見た目に変化なし (5) typecheck/test 緑
 
 [ ] 4-4 総合回帰確認と手動チェックリスト作成
     内容: 全テスト実行、シミュレータでの通し確認(Emulator 接続: 作成→保存→QR→Web表示→編集→再保存で URL 不変)、
