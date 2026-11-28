@@ -187,7 +187,12 @@
   実際の動き: `Error: ENOENT ... scandir '.../.%2Fassets%2Fimages%2Ftemplates%2Fvertical'`(horizontal も)が繰り返し出る。画面上の画像表示は正常
 - 再現手順:
   1. `EXPO_PUBLIC_USE_FIREBASE_EMULATOR=1 npx expo start` でアプリを開き、テンプレート画面・プレビューを表示する
-- 原因調査: (4-3b で実施)
+- 追加の発見(2026-11-28・3-11 の実装担当): Metro 開発サーバー経由では テンプレート5 の裏面背景
+  (assets/images/templates/horizontal/裏4.png・本来は黒)が読み込まれず白背景になり、白文字の本文が見えない。
+  同時に `scandir '.../.%2Fassets%2Fimages%2Ftemplates%2Fhorizontal'` の ENOENT が出ている。
+  → 単なる警告ではなく、少なくとも開発時は画像が欠ける。ファイル名に日本語(裏1.png・裏3.png・裏4.png)を含む画像が関係している可能性(未確認)。
+  リリースビルド(静的バンドル)で欠けるかは未確認で、欠ければ利用者に影響するため優先度を上げる
+- 原因調査: (4-3b で実施。3-11 完了後すぐに前倒しで行う)
 - 特定した原因: (調査中)
 - 切り出したタスク: 4-3b(調査)
 
