@@ -53,7 +53,7 @@ export default function BackFormScreen() {
       {[0,1,2].map((i) => (
         <TextInput
           key={i}
-          placeholder="30文字程度"
+          placeholder={t('backForm.careerPlaceholder')}
           value={careerLines[i]}
           onChangeText={(v) => updateCareer(i, v)}
           style={{ borderWidth: 1, borderColor: '#ccc', borderRadius: 8, padding: 12, marginTop: i === 0 ? 8 : 10, backgroundColor: '#fff', color: '#000' }}
@@ -61,7 +61,7 @@ export default function BackFormScreen() {
         />
       ))}
 
-      <Text style={{ marginTop: 16, fontWeight: '600', color: '#000' }}>ポートフォリオ</Text>
+      <Text style={{ marginTop: 16, fontWeight: '600', color: '#000' }}>{t('backForm.portfolio')}</Text>
       {[0,1].map((i) => (
       <TextInput
           key={`p-${i}`}

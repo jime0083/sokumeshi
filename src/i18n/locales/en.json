@@ -18,13 +18,21 @@
     "nameJa": "Name (Japanese)",
     "nameEn": "Name (English)",
     "jobTitle": "Job Title",
-    "next": "Back"
+    "next": "Back",
+    "selectPlaceholder": "Please select",
+    "socialContactHeading": "SNS / Contact",
+    "selectService": "Select a service",
+    "nameRequiredAlert": "Please enter your name",
+    "goToBack": "Go to back side",
+    "jobEngineer": "Engineer",
+    "jobIndividualDeveloper": "Individual Developer"
   },
   "backForm": {
     "title": "Back",
     "languages": "Languages / Skills",
     "frameworks": "Frameworks",
     "career": "Career",
+    "careerPlaceholder": "Up to 30 characters",
     "portfolio": "Portfolio",
     "create": "Create Card"
   },

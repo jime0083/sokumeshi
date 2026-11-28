@@ -1,0 +1,125 @@
+/// <reference types="expo-router/types/expect" />
+import { Alert } from 'react-native';
+import { fireEvent, renderRouter, screen, waitFor } from 'expo-router/testing-library';
+
+import { useCardStore } from '@/src/store/cardStore';
+import i18n, { initializeI18n } from '@/src/i18n';
+
+jest.mock('@/src/services/firebase', () => ({
+  ensureAnonymousAuth: jest.fn().mockResolvedValue('test-uid'),
+}));
+jest.mock('@/src/services/storage', () => ({
+  saveCardImagesAndMeta: jest.fn().mockResolvedValue({}),
+}));
+jest.mock('@/src/services/saved', () => ({
+  getSavedCardMeta: jest.fn().mockResolvedValue(null),
+  setSavedCardMeta: jest.fn().mockResolvedValue(undefined),
+  clearSavedCardMeta: jest.fn().mockResolvedValue(undefined),
+}));
+jest.mock('expo-media-library', () => ({
+  requestPermissionsAsync: jest.fn().mockResolvedValue({ status: 'granted' }),
+  saveToLibraryAsync: jest.fn().mockResolvedValue(undefined),
+}));
+jest.mock('expo-image-picker', () => ({
+  launchImageLibraryAsync: jest.fn().mockResolvedValue({ canceled: true }),
+}));
+
+describe('front / back screens translation', () => {
+  beforeEach(async () => {
+    useCardStore.getState().reset();
+    await initializeI18n();
+    await i18n.changeLanguage('ja');
+  });
+
+  describe('ja (current wording unchanged)', () => {
+    it('shows the current front-screen wording', () => {
+      renderRouter('./app', { initialUrl: '/front' });
+
+      expect(screen.getByText('選択してください')).toBeTruthy();
+      expect(screen.getByText('SNS・連絡先')).toBeTruthy();
+      expect(screen.getAllByText('サービスを選択').length).toBe(4);
+      expect(screen.getByText('裏面へ進む')).toBeTruthy();
+    });
+
+    it('shows the current job modal labels and keeps the saved value unchanged', async () => {
+      renderRouter('./app', { initialUrl: '/front' });
+
+      fireEvent.press(screen.getByText('選択してください'));
+
+      expect(screen.getByText('エンジニア')).toBeTruthy();
+      expect(screen.getByText('個人開発者')).toBeTruthy();
+
+      fireEvent.press(screen.getByText('エンジニア'));
+
+      await waitFor(() =>
+        expect(useCardStore.getState().draft.personalInfo.jobTitle).toBe('Engineer')
+      );
+      expect(screen.getByText('Engineer')).toBeTruthy();
+    });
+
+    it('shows the current alert wording when the name is empty', () => {
+      const alertSpy = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+      renderRouter('./app', { initialUrl: '/front' });
+
+      fireEvent.press(screen.getByText('裏面へ進む'));
+
+      expect(alertSpy).toHaveBeenCalledWith('名前が入力されていません');
+      alertSpy.mockRestore();
+    });
+
+    it('shows the current back-screen wording', () => {
+      renderRouter('./app', { initialUrl: '/back' });
+
+      expect(screen.getAllByPlaceholderText('30文字程度').length).toBe(3);
+      expect(screen.getByText('ポートフォリオ')).toBeTruthy();
+    });
+  });
+
+  describe('en (requirements.md §3.3 wording)', () => {
+    beforeEach(async () => {
+      await i18n.changeLanguage('en');
+    });
+
+    it('shows the English front-screen wording', () => {
+      renderRouter('./app', { initialUrl: '/front' });
+
+      expect(screen.getByText('Please select')).toBeTruthy();
+      expect(screen.getByText('SNS / Contact')).toBeTruthy();
+      expect(screen.getAllByText('Select a service').length).toBe(4);
+      expect(screen.getByText('Go to back side')).toBeTruthy();
+    });
+
+    it('shows the English job modal labels and saves the same values as before', async () => {
+      renderRouter('./app', { initialUrl: '/front' });
+
+      fireEvent.press(screen.getByText('Please select'));
+
+      expect(screen.getByText('Engineer')).toBeTruthy();
+      expect(screen.getByText('Individual Developer')).toBeTruthy();
+
+      fireEvent.press(screen.getByText('Individual Developer'));
+
+      await waitFor(() =>
+        expect(useCardStore.getState().draft.personalInfo.jobTitle).toBe('Individual Developer')
+      );
+      expect(screen.getByText('Individual Developer')).toBeTruthy();
+    });
+
+    it('shows the English alert wording when the name is empty', () => {
+      const alertSpy = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+      renderRouter('./app', { initialUrl: '/front' });
+
+      fireEvent.press(screen.getByText('Go to back side'));
+
+      expect(alertSpy).toHaveBeenCalledWith('Please enter your name');
+      alertSpy.mockRestore();
+    });
+
+    it('shows the English back-screen wording', () => {
+      renderRouter('./app', { initialUrl: '/back' });
+
+      expect(screen.getAllByPlaceholderText('Up to 30 characters').length).toBe(3);
+      expect(screen.getByText('Portfolio')).toBeTruthy();
+    });
+  });
+});

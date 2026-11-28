@@ -74,10 +74,10 @@ export default function FrontFormScreen() {
       />
       <Text style={{ marginTop: 12, fontWeight: '600', color: '#000' }}>{t('frontForm.jobTitle')}</Text>
       <Pressable onPress={() => setJobModal(true)} style={{ borderWidth: 1, borderColor: '#ccc', borderRadius: 8, padding: 12, marginTop: 6, backgroundColor: '#fff' }}>
-        <Text style={{ color: '#000' }}>{draft.personalInfo.jobTitle || '選択してください'}</Text>
+        <Text style={{ color: '#000' }}>{draft.personalInfo.jobTitle || t('frontForm.selectPlaceholder')}</Text>
       </Pressable>
 
-      <Text style={{ marginTop: 16, fontWeight: '700', color: '#000' }}>SNS・連絡先</Text>
+      <Text style={{ marginTop: 16, fontWeight: '700', color: '#000' }}>{t('frontForm.socialContactHeading')}</Text>
       {(() => {
         const contacts = (draft.contacts && Array.isArray(draft.contacts))
           ? draft.contacts
@@ -95,7 +95,7 @@ export default function FrontFormScreen() {
               onPress={() => setServiceModal({ open: true, index: idx })}
               style={{ borderWidth: 1, borderColor: '#ccc', borderRadius: 8, padding: 12, backgroundColor: '#fff' }}
             >
-              <Text style={{ color: '#000' }}>{entry.service ? SERVICE_OPTIONS.find((o) => o.key === entry.service)?.label : 'サービスを選択'}</Text>
+              <Text style={{ color: '#000' }}>{entry.service ? SERVICE_OPTIONS.find((o) => o.key === entry.service)?.label : t('frontForm.selectService')}</Text>
             </Pressable>
       <TextInput
               placeholder="URL"
@@ -115,14 +115,14 @@ export default function FrontFormScreen() {
         onPress={() => {
           const { nameJa, nameEn } = draft.personalInfo;
           if (!nameJa || !nameEn) {
-            Alert.alert('名前が入力されていません');
+            Alert.alert(t('frontForm.nameRequiredAlert'));
             return;
           }
           router.push('/back');
         }}
         style={{ backgroundColor: '#1e88e5', padding: 16, borderRadius: 12, marginTop: 24 }}
       >
-        <Text style={{ textAlign: 'center', color: '#fff', fontWeight: '700' }}>裏面へ進む</Text>
+        <Text style={{ textAlign: 'center', color: '#fff', fontWeight: '700' }}>{t('frontForm.goToBack')}</Text>
       </Pressable>
 
       {/* キーボードで隠れないように下部に余白を確保 */}
@@ -133,11 +133,11 @@ export default function FrontFormScreen() {
         <Pressable onPress={() => setJobModal(false)} style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.3)', justifyContent: 'center', alignItems: 'center', padding: 24 }}>
           <View style={{ width: 260, backgroundColor: '#fff', borderRadius: 12, overflow: 'hidden' }}>
             <Pressable onPress={() => { setPersonalInfo({ jobTitle: 'Engineer' }); setJobModal(false); }} style={{ paddingVertical: 14, paddingHorizontal: 16 }}>
-              <Text>エンジニア</Text>
+              <Text>{t('frontForm.jobEngineer')}</Text>
             </Pressable>
             <View style={{ height: 1, backgroundColor: '#eee' }} />
             <Pressable onPress={() => { setPersonalInfo({ jobTitle: 'Individual Developer' }); setJobModal(false); }} style={{ paddingVertical: 14, paddingHorizontal: 16 }}>
-              <Text>個人開発者</Text>
+              <Text>{t('frontForm.jobIndividualDeveloper')}</Text>
             </Pressable>
           </View>
         </Pressable>

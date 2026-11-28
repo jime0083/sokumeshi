@@ -18,13 +18,21 @@
     "nameJa": "氏名（日本語）",
     "nameEn": "氏名（英語）",
     "jobTitle": "職業",
-    "next": "裏面"
+    "next": "裏面",
+    "selectPlaceholder": "選択してください",
+    "socialContactHeading": "SNS・連絡先",
+    "selectService": "サービスを選択",
+    "nameRequiredAlert": "名前が入力されていません",
+    "goToBack": "裏面へ進む",
+    "jobEngineer": "エンジニア",
+    "jobIndividualDeveloper": "個人開発者"
   },
   "backForm": {
     "title": "裏面",
     "languages": "言語・スキル",
     "frameworks": "FW(フレームワーク)",
     "career": "経歴",
+    "careerPlaceholder": "30文字程度",
     "portfolio": "ポートフォリオ",
     "create": "名刺作成"
   },
