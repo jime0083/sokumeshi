@@ -1,0 +1,104 @@
+/// <reference types="expo-router/types/expect" />
+import { fireEvent, renderRouter, screen } from 'expo-router/testing-library';
+
+import { useCardStore } from '@/src/store/cardStore';
+import i18n, { initializeI18n } from '@/src/i18n';
+
+jest.mock('@/src/services/firebase', () => ({
+  ensureAnonymousAuth: jest.fn().mockResolvedValue('test-uid'),
+}));
+jest.mock('@/src/services/storage', () => ({
+  saveCardImagesAndMeta: jest.fn().mockResolvedValue({}),
+}));
+jest.mock('@/src/services/saved', () => ({
+  getSavedCardMeta: jest.fn().mockResolvedValue(null),
+  setSavedCardMeta: jest.fn().mockResolvedValue(undefined),
+  clearSavedCardMeta: jest.fn().mockResolvedValue(undefined),
+}));
+
+function fillCardAndGoToPreview(templateNumber: number, { withPortfolioLinks = true } = {}) {
+  renderRouter('./app', { initialUrl: '/templates' });
+
+  const templateLabel = i18n.t('templateSelect.templateName', { number: templateNumber });
+  fireEvent.press(screen.getByText(templateLabel));
+  fireEvent.changeText(screen.getByPlaceholderText(i18n.t('frontForm.nameJa')), '山田太郎');
+  fireEvent.changeText(screen.getByPlaceholderText(i18n.t('frontForm.nameEn')), 'Taro Yamada');
+  fireEvent.press(screen.getByText(i18n.t('frontForm.goToBack')));
+
+  expect(screen).toHavePathname('/back');
+
+  fireEvent.changeText(screen.getByPlaceholderText('JavaScript, TypeScript, Python'), 'TypeScript');
+  fireEvent.changeText(screen.getByPlaceholderText('React, React Native, Django'), 'React');
+  fireEvent.changeText(screen.getAllByPlaceholderText(i18n.t('backForm.careerPlaceholder'))[0], '経歴1行目');
+  if (withPortfolioLinks) {
+    fireEvent.changeText(screen.getAllByPlaceholderText('URL')[0], 'https://portfolio.example.com/a');
+    fireEvent.changeText(screen.getAllByPlaceholderText('URL')[1], 'https://portfolio.example.com/b');
+  }
+
+  fireEvent.press(screen.getByText(i18n.t('backForm.create')));
+  expect(screen).toHavePathname('/preview');
+}
+
+describe('card headings (TemplateSet) translation', () => {
+  beforeEach(async () => {
+    useCardStore.getState().reset();
+    await initializeI18n();
+    await i18n.changeLanguage('ja');
+  });
+
+  describe('ja (current wording unchanged)', () => {
+    it('shows the current card headings for the vertical template (Template 1)', () => {
+      fillCardAndGoToPreview(1);
+
+      expect(screen.getAllByText('言語・スキル').length).toBeGreaterThan(0);
+      expect(screen.getAllByText('FW(フレームワーク)').length).toBeGreaterThan(0);
+      expect(screen.getAllByText('経歴').length).toBeGreaterThan(0);
+      expect(screen.getAllByText('ポートフォリオ').length).toBeGreaterThan(0);
+    });
+
+    it('shows the current card headings for the horizontal template (Template 4)', () => {
+      fillCardAndGoToPreview(4);
+
+      expect(screen.getAllByText('言語・スキル').length).toBeGreaterThan(0);
+      expect(screen.getAllByText('FW(フレームワーク)').length).toBeGreaterThan(0);
+      expect(screen.getAllByText('経歴').length).toBeGreaterThan(0);
+      expect(screen.getAllByText('ポートフォリオ').length).toBeGreaterThan(0);
+    });
+
+    it('hides the portfolio heading when there are no portfolio links', () => {
+      fillCardAndGoToPreview(1, { withPortfolioLinks: false });
+
+      expect(screen.queryAllByText('ポートフォリオ').length).toBe(0);
+    });
+  });
+
+  describe('en (requirements.md §3.3 wording)', () => {
+    beforeEach(async () => {
+      await i18n.changeLanguage('en');
+    });
+
+    it('shows the English card headings for the vertical template (Template 1)', () => {
+      fillCardAndGoToPreview(1);
+
+      expect(screen.getAllByText('Skills').length).toBeGreaterThan(0);
+      expect(screen.getAllByText('Frameworks').length).toBeGreaterThan(0);
+      expect(screen.getAllByText('Career').length).toBeGreaterThan(0);
+      expect(screen.getAllByText('Portfolio').length).toBeGreaterThan(0);
+    });
+
+    it('shows the English card headings for the horizontal template (Template 4)', () => {
+      fillCardAndGoToPreview(4);
+
+      expect(screen.getAllByText('Skills').length).toBeGreaterThan(0);
+      expect(screen.getAllByText('Frameworks').length).toBeGreaterThan(0);
+      expect(screen.getAllByText('Career').length).toBeGreaterThan(0);
+      expect(screen.getAllByText('Portfolio').length).toBeGreaterThan(0);
+    });
+
+    it('hides the portfolio heading when there are no portfolio links', () => {
+      fillCardAndGoToPreview(1, { withPortfolioLinks: false });
+
+      expect(screen.queryAllByText('Portfolio').length).toBe(0);
+    });
+  });
+});

@@ -36,6 +36,12 @@
     "portfolio": "ポートフォリオ",
     "create": "名刺作成"
   },
+  "cardTemplate": {
+    "skills": "言語・スキル",
+    "frameworks": "FW(フレームワーク)",
+    "career": "経歴",
+    "portfolio": "ポートフォリオ"
+  },
   "preview": {
     "title": "マイ名刺",
     "save": "保存",

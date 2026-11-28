@@ -36,6 +36,12 @@
     "portfolio": "Portfolio",
     "create": "Create Card"
   },
+  "cardTemplate": {
+    "skills": "Skills",
+    "frameworks": "Frameworks",
+    "career": "Career",
+    "portfolio": "Portfolio"
+  },
   "preview": {
     "title": "My Card",
     "save": "Save",

@@ -1,5 +1,6 @@
 import { View, Text, Image, StyleSheet, ImageBackground } from 'react-native';
 import * as FileSystem from 'expo-file-system/legacy';
+import { useTranslation } from 'react-i18next';
 import { CardContainer } from './common';
 import { Orientation, PersonalInfo, SocialLinks, TechStack, ContactEntry } from '@/src/types/card';
 import { SOCIAL_ICON } from '@/src/assets/socialIcons';
@@ -81,22 +82,23 @@ function Front1({ orientation, personalInfo, socialLinks, contacts, templateId }
 }
 
 function Back1({ orientation, techStack, careerPortfolio, portfolioLinks, templateId }: Props & { careerPortfolio?: string; portfolioLinks?: string[] }) {
+  const { t } = useTranslation();
   const id = templateIdFromIdStr(templateId);
   const backBg = getBackBackgroundByTemplateId(id);
   return (
     <CardContainer orientation={orientation}>
       <ImageBackground source={backBg} style={{ flex: 1 }} resizeMode="cover">
       <View style={{ flex: 1, padding: 16 }}>
-          <Text style={[styles.sectionTitle, { marginTop: 50 }]}>言語・スキル</Text>
+          <Text style={[styles.sectionTitle, { marginTop: 50 }]}>{t('cardTemplate.skills')}</Text>
         <Text style={styles.text}>{techStack.languages.join(', ')}</Text>
-          <Text style={[styles.sectionTitle, { marginTop: 20 }]}>FW(フレームワーク)</Text>
+          <Text style={[styles.sectionTitle, { marginTop: 20 }]}>{t('cardTemplate.frameworks')}</Text>
         <Text style={styles.text}>{techStack.frameworks.join(', ')}</Text>
-          <Text style={[styles.sectionTitle, { marginTop: 20 }]}>経歴</Text>
+          <Text style={[styles.sectionTitle, { marginTop: 20 }]}>{t('cardTemplate.career')}</Text>
           {careerPortfolio ? <Text style={styles.text}>{careerPortfolio}</Text> : null}
 
           {((portfolioLinks || []).filter(Boolean).length > 0) ? (
           <>
-              <Text style={[styles.sectionTitle, { marginTop: 20 }]}>ポートフォリオ</Text>
+              <Text style={[styles.sectionTitle, { marginTop: 20 }]}>{t('cardTemplate.portfolio')}</Text>
               <View style={{ flexDirection: 'row', justifyContent: 'flex-start', gap: 16, marginTop: 12 }}>
                 {(portfolioLinks || []).filter(Boolean).slice(0,2).map((url, idx) => (
                   <QRCode key={idx} value={String(url)} size={64} />
@@ -160,6 +162,7 @@ function FrontH({ orientation, personalInfo, socialLinks, templateId }: Props) {
 }
 
 function BackH({ orientation, techStack, careerPortfolio, portfolioLinks, templateId }: Props & { careerPortfolio?: string; portfolioLinks?: string[] }) {
+  const { t } = useTranslation();
   const id = templateIdFromIdStr(templateId);
   const backBg = getBackBackgroundByTemplateId(id);
   const isT5 = id === 5;
@@ -171,13 +174,13 @@ function BackH({ orientation, techStack, careerPortfolio, portfolioLinks, templa
         <View style={{ flex: 1, flexDirection: 'row', padding: 16 }}>
           {/* Left: language, FW, portfolio */}
           <View style={{ flex: 1, paddingRight: 8 }}>
-            <Text style={[styles.sectionTitle, { marginTop: 20, fontSize: styles.sectionTitle.fontSize / 2 as any, color: headingColor }]}>言語・スキル</Text>
+            <Text style={[styles.sectionTitle, { marginTop: 20, fontSize: styles.sectionTitle.fontSize / 2 as any, color: headingColor }]}>{t('cardTemplate.skills')}</Text>
             <Text style={[styles.text, { fontSize: styles.text.fontSize / 2 as any, color: bodyColor }]}>{techStack.languages.join(', ')}</Text>
-            <Text style={[styles.sectionTitle, { marginTop: 20, fontSize: styles.sectionTitle.fontSize / 2 as any, color: headingColor }]}>FW(フレームワーク)</Text>
+            <Text style={[styles.sectionTitle, { marginTop: 20, fontSize: styles.sectionTitle.fontSize / 2 as any, color: headingColor }]}>{t('cardTemplate.frameworks')}</Text>
             <Text style={[styles.text, { fontSize: styles.text.fontSize / 2 as any, color: bodyColor }]}>{techStack.frameworks.join(', ')}</Text>
             {((portfolioLinks || []).filter(Boolean).length > 0) ? (
               <>
-                <Text style={[styles.sectionTitle, { marginTop: 20, fontSize: styles.sectionTitle.fontSize / 2 as any, color: headingColor }]}>ポートフォリオ</Text>
+                <Text style={[styles.sectionTitle, { marginTop: 20, fontSize: styles.sectionTitle.fontSize / 2 as any, color: headingColor }]}>{t('cardTemplate.portfolio')}</Text>
                 <View style={{ flexDirection: 'row', justifyContent: 'flex-start', gap: 12, marginTop: 10 }}>
                   {(portfolioLinks || []).filter(Boolean).slice(0,2).map((url, idx) => (
                     <QRCode key={idx} value={String(url)} size={28} />
@@ -189,7 +192,7 @@ function BackH({ orientation, techStack, careerPortfolio, portfolioLinks, templa
 
           {/* Right: career */}
           <View style={{ flex: 1, paddingLeft: 8 }}>
-            <Text style={[styles.sectionTitle, { marginTop: 20, fontSize: styles.sectionTitle.fontSize / 2 as any, color: headingColor }]}>経歴</Text>
+            <Text style={[styles.sectionTitle, { marginTop: 20, fontSize: styles.sectionTitle.fontSize / 2 as any, color: headingColor }]}>{t('cardTemplate.career')}</Text>
             {careerPortfolio ? <Text style={[styles.text, { fontSize: styles.text.fontSize / 2 as any, color: bodyColor }]}>{careerPortfolio}</Text> : null}
           </View>
         </View>
