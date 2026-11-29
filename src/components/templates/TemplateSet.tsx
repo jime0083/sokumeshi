@@ -217,9 +217,9 @@ const FRONT_BG: Record<number, any> = {
 };
 
 const BACK_BG = {
-  vertical1: require('@/assets/images/templates/vertical/裏1.png'),
-  horizontal3: require('@/assets/images/templates/horizontal/裏3.png'),
-  horizontal4: require('@/assets/images/templates/horizontal/裏4.png'),
+  vertical1: require('@/assets/images/templates/vertical/back1.png'),
+  horizontal3: require('@/assets/images/templates/horizontal/back3.png'),
+  horizontal4: require('@/assets/images/templates/horizontal/back4.png'),
 };
 
 function getFrontBackgroundByTemplateId(id: number) {
