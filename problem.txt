@@ -130,11 +130,14 @@
 
 ## P-010: iOS 設定・プライバシー表示が実態と不一致
 - 記録日: 2026-11-23
-- 状態: 修正中
+- 状態: 解決済み
 - 発生箇所: ios/sokumeishi/Info.plist, PrivacyInfo.xcprivacy, app.json
 - 特定した原因: NSAllowsArbitraryLoads=true、未使用のカメラ/マイク権限、汎用的な英語の権限文言、収集データ「なし」の申告、
   newArchEnabled の app.json と Info.plist の食い違い
 - 切り出したタスク: 4-1, 4-2, W5
+- 解決日: 2026-11-29
+- 解決内容: 4-1(ATS 例外・カメラ/マイク削除・日英の権限文言・newArchEnabled 整合)、4-1c(保存時は追加のみの権限)、
+  4-2(PrivacyInfo に収集データ5種)、W5(App Store Connect の申告を5種に更新)
 
 ## P-011: リポジトリの肥大化・型エラー・本番ログ
 - 記録日: 2026-11-23

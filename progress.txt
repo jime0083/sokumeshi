@@ -232,9 +232,10 @@ Phase 4: iOS 設定・プライバシー・品質
               (4) 権限拒否時は既存の権限エラーアラート (5) typecheck/test 緑
     ※完了(2026-11-29): レビューPASS(requestPermissionsAsync(true)=addOnly をソースで裏取り・日本語の追加権限ダイアログ文言を撮影・許可でPNG2枚保存・拒否で既存アラート・104 tests/typecheck/lint 緑)
 
-[ ] 4-2 PrivacyInfo.xcprivacy の収集データ更新
+[x] 4-2 PrivacyInfo.xcprivacy の収集データ更新
     内容: §7.3 の収集データ5種(App Functionality・トラッキングなし・linked)を NSPrivacyCollectedDataTypes に記載(2026-11-25 メールアドレス追加で5種)
     完了条件: (1) plutil -lint が OK (2) 5種が記載 (3) シミュレータビルド成功
+    ※完了(2026-11-29): レビューPASS(5種が§7.3・W5と一致・plutil OK・pod install 後も保持・ビルド成果物に同梱・綴りは Apple 公式ドキュメントで確認)
 
 [ ] 4-3 console 出力と LogBox 抑止の削除
     内容: app/ src/ components/ の console.* と LogBox.ignoreAllLogs を削除(エラー時の動作は変えない)
