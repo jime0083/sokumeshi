@@ -35,8 +35,8 @@ export default function PreviewScreen() {
         if (saved?.shortUrl) {
           setShortUrl(saved.shortUrl);
         }
-      } catch (e) {
-        console.warn('[Preview] 保存済みQRコードの読み込みに失敗しました', e);
+      } catch {
+        // 保存済みQRコードの読み込みに失敗した場合は復元しない(QRなしのまま表示)
       }
     })();
   }, []);
@@ -48,8 +48,7 @@ export default function PreviewScreen() {
     }
     try {
       setSaving(true);
-      console.log('[保存開始] ViewShotでキャプチャ中...');
-      
+
       // ViewShot returns pure base64 (without data url prefix).
       // The uploader side converts it to data URL safely, so base64 here is OK.
       // ViewShot インスタンスの .capture() は引数を無視するため、モジュール関数 captureRef に
@@ -58,24 +57,18 @@ export default function PreviewScreen() {
       const backBase64 = await captureRef(backRef, { format: 'jpg', quality: 0.8, result: 'base64' });
       
       if (!frontBase64 || !backBase64) {
-        console.error('[エラー] キャプチャ失敗');
         throw new Error(t('preview.alerts.captureFailed'));
       }
-      console.log('[成功] 画像キャプチャ完了');
-      
-      console.log('[認証開始] Firebase匿名認証中...');
+
       const uid = await ensureAnonymousAuth();
-      console.log('[認証成功] uid:', uid);
-      
+
       const cardId = uid;
       const hostingDomain = (Constants.expoConfig?.extra as any)?.dynamicLinks?.domain || '';
       const deep = `${String(hostingDomain).replace(/\/$/, '')}/c/${cardId}`;
       const short = deep;
-      console.log('[URL生成] 短縮URL:', short);
-      
+
       setShortUrl(deep);
-      
-      console.log('[アップロード開始] Firebaseに画像とメタデータを保存中...');
+
       const saved = await saveCardImagesAndMeta({
         frontBase64,
         backBase64,
@@ -95,17 +88,11 @@ export default function PreviewScreen() {
           portfolioLinks: (draft.portfolioLinks || []).filter((url) => url.trim() !== ''),
         },
       });
-      console.log('[アップロード成功] メタデータ:', saved);
-      
+
       await setSavedCardMeta(saved);
-      console.log('[保存完了] ローカルストレージに保存完了');
-      
+
       Alert.alert(t('preview.alerts.savedTitle'), t('preview.alerts.savedMessage'));
     } catch (e: any) {
-      console.error('[保存エラー]', e);
-      console.error('[エラー詳細] name:', e.name);
-      console.error('[エラー詳細] message:', e.message);
-      console.error('[エラー詳細] stack:', e.stack);
       if (e instanceof ImageTooLargeError) {
         Alert.alert(t('preview.alerts.errorTitle'), t('preview.alerts.imageTooLarge'));
       } else {
@@ -167,8 +154,7 @@ export default function PreviewScreen() {
       }
 
       Alert.alert(t('preview.alerts.albumSavedTitle'), t('preview.alerts.albumSavedMessage'));
-    } catch (e) {
-      console.error('[アルバム保存エラー]', e);
+    } catch {
       Alert.alert(t('preview.alerts.errorTitle'), t('preview.alerts.albumSaveFailed'));
     }
   };

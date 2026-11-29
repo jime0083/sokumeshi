@@ -2,7 +2,6 @@ import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import 'react-native-reanimated';
-import { LogBox } from 'react-native';
 import * as FileSystem from 'expo-file-system/legacy';
 
 import { useColorScheme } from '@/hooks/use-color-scheme';
@@ -34,9 +33,6 @@ export default function RootLayout() {
   useEffect(() => {
     // i18n 初期化
     initializeI18n();
-
-    // 開発時の画面下部の警告バナーを非表示にする
-    LogBox.ignoreAllLogs();
 
     if (useCardStore.persist.hasHydrated()) {
       migrateProfileImageIfNeeded();
