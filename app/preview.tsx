@@ -118,7 +118,10 @@ export default function PreviewScreen() {
 
   const onSaveToAlbum = async () => {
     try {
-      const { status } = await MediaLibrary.requestPermissionsAsync();
+      // 写真の追加(保存)だけを求める(requirements.md §7.3・2026-11-28 決定)。
+      // writeOnly=true は iOS で PHAccessLevel.addOnly になり、
+      // NSPhotoLibraryAddUsageDescription のダイアログになる。
+      const { status } = await MediaLibrary.requestPermissionsAsync(true);
       if (status !== 'granted') {
         Alert.alert(t('preview.alerts.permissionErrorTitle'), t('preview.alerts.permissionErrorMessage'));
         return;

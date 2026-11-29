@@ -2,6 +2,7 @@
 import { Alert } from 'react-native';
 import { act, fireEvent, renderRouter, screen, waitFor } from 'expo-router/testing-library';
 
+import * as MediaLibrary from 'expo-media-library';
 import { useCardStore } from '@/src/store/cardStore';
 import { saveCardImagesAndMeta } from '@/src/services/storage';
 import { ImageTooLargeError, IMAGE_TOO_LARGE_MESSAGE } from '@/src/services/cardImage';
@@ -58,6 +59,8 @@ describe('preview screen capture options', () => {
     await i18n.changeLanguage('ja');
     mockCaptureRef.mockClear();
     (saveCardImagesAndMeta as jest.Mock).mockClear();
+    (MediaLibrary.requestPermissionsAsync as jest.Mock).mockClear();
+    (MediaLibrary.saveToLibraryAsync as jest.Mock).mockClear();
   });
 
   it('captures front/back as JPEG quality 0.8 when saving to Firebase', async () => {
@@ -103,6 +106,20 @@ describe('preview screen capture options', () => {
     );
 
     await waitFor(() => expect(alertSpy).toHaveBeenCalledWith('保存しました', '名刺画像をカメラロールに保存しました。'));
+    alertSpy.mockRestore();
+  });
+
+  it('requests only the add (write-only) photo permission when saving to the camera roll (requirements.md §7.3)', async () => {
+    goToPreview();
+    const alertSpy = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+
+    await act(async () => {
+      fireEvent.press(screen.getByText('画像にしてスマホに保存'));
+    });
+
+    await waitFor(() => expect(MediaLibrary.requestPermissionsAsync).toHaveBeenCalledWith(true));
+    expect(MediaLibrary.saveToLibraryAsync).toHaveBeenCalledTimes(2);
+
     alertSpy.mockRestore();
   });
 
