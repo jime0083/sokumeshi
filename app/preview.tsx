@@ -10,6 +10,7 @@ import CardPreview from '@/components/CardPreview';
 import { useCardStore } from '@/src/store/cardStore';
 import { saveCardImagesAndMeta } from '@/src/services/storage';
 import { ImageTooLargeError } from '@/src/services/cardImage';
+import { buildPersonalInfoForSave } from '@/src/services/personalInfoForSave';
 // Dynamic Links 非推奨のため、Firebase Hosting のURLを直接QR化します
 import { ensureAnonymousAuth } from '@/src/services/firebase';
 import { setSavedCardMeta, getSavedCardMeta } from '@/src/services/saved';
@@ -85,8 +86,9 @@ export default function PreviewScreen() {
           cardName: 'My Card',
           shortUrl: short,
           qrCodeData: short,
-          // profileImage は端末内パス(相対)のため送信しない(requirements.md §4.1)
-          personalInfo: { nameJa: draft.personalInfo.nameJa, nameEn: draft.personalInfo.nameEn, jobTitle: draft.personalInfo.jobTitle },
+          // profileImage は端末内パス(相対)のため送信しない(requirements.md §4.1)。
+          // jobTitle 未選択時はキー自体を含めない(P-017)
+          personalInfo: buildPersonalInfoForSave(draft.personalInfo),
           socialLinks: draft.socialLinks,
           techStack: draft.techStack,
           careerPortfolio: draft.careerPortfolio,
