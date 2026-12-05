@@ -132,6 +132,14 @@ export default function FrontFormScreen() {
       <Modal transparent visible={jobModal} animationType="fade" onRequestClose={() => setJobModal(false)}>
         <Pressable onPress={() => setJobModal(false)} style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.3)', justifyContent: 'center', alignItems: 'center', padding: 24 }}>
           <View style={{ width: 260, backgroundColor: '#fff', borderRadius: 12, overflow: 'hidden' }}>
+            <Pressable
+              onPress={() => { setPersonalInfo({ jobTitle: undefined }); setJobModal(false); }}
+              style={{ paddingVertical: 14, paddingHorizontal: 16 }}
+              accessibilityLabel={t('frontForm.jobBlankOption')}
+            >
+              <Text>{''}</Text>
+            </Pressable>
+            <View style={{ height: 1, backgroundColor: '#eee' }} />
             <Pressable onPress={() => { setPersonalInfo({ jobTitle: 'Engineer' }); setJobModal(false); }} style={{ paddingVertical: 14, paddingHorizontal: 16 }}>
               <Text>{t('frontForm.jobEngineer')}</Text>
             </Pressable>

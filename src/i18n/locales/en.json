@@ -25,7 +25,8 @@
     "nameRequiredAlert": "Please enter your name",
     "goToBack": "Go to back side",
     "jobEngineer": "Engineer",
-    "jobIndividualDeveloper": "Individual Developer"
+    "jobIndividualDeveloper": "Individual Developer",
+    "jobBlankOption": "No selection"
   },
   "backForm": {
     "title": "Back",

@@ -1,9 +1,22 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useCardStore } from '@/src/store/cardStore';
 import { ContactEntry } from '@/src/types/card';
 
 describe('cardStore', () => {
   beforeEach(() => {
     useCardStore.getState().reset();
+  });
+
+  describe('setPersonalInfo (P-020: blank job title option)', () => {
+    it('restores jobTitle as unselected after persisting undefined to AsyncStorage', async () => {
+      await useCardStore.getState().setPersonalInfo({ jobTitle: 'Engineer' });
+      await useCardStore.getState().setPersonalInfo({ jobTitle: undefined });
+
+      const persisted = await AsyncStorage.getItem('quick-card-draft');
+      expect(persisted).toBeTruthy();
+      const parsed = JSON.parse(persisted as string);
+      expect(parsed.state.draft.personalInfo).not.toHaveProperty('jobTitle');
+    });
   });
 
   describe('setContact', () => {

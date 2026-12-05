@@ -1,6 +1,6 @@
 /// <reference types="expo-router/types/expect" />
 import { Alert } from 'react-native';
-import { fireEvent, renderRouter, screen, waitFor } from 'expo-router/testing-library';
+import { act, fireEvent, renderRouter, screen, waitFor } from 'expo-router/testing-library';
 
 import { useCardStore } from '@/src/store/cardStore';
 import i18n, { initializeI18n } from '@/src/i18n';
@@ -55,6 +55,30 @@ describe('front / back screens translation', () => {
         expect(useCardStore.getState().draft.personalInfo.jobTitle).toBe('Engineer')
       );
       expect(screen.getByText('Engineer')).toBeTruthy();
+    });
+
+    it('resets jobTitle to unselected via the blank option at the top of the job modal (P-020)', async () => {
+      renderRouter('./app', { initialUrl: '/front' });
+
+      fireEvent.press(screen.getByText('選択してください'));
+      fireEvent.press(screen.getByText('エンジニア'));
+
+      await waitFor(() =>
+        expect(useCardStore.getState().draft.personalInfo.jobTitle).toBe('Engineer')
+      );
+      // _layout の起動時言語解決(非同期)が端末言語フォールバックで en に戻すことがあるため、
+      // この画面テストでは ja を明示し直す(3-8 で把握済みの理論上の競合。アプリコードは変更しない)
+      await act(async () => {
+        await i18n.changeLanguage('ja');
+      });
+
+      fireEvent.press(screen.getByText('Engineer'));
+      fireEvent.press(screen.getByLabelText('未選択'));
+
+      await waitFor(() =>
+        expect(useCardStore.getState().draft.personalInfo.jobTitle).toBeUndefined()
+      );
+      expect(screen.getByText('選択してください')).toBeTruthy();
     });
 
     it('shows the current alert wording when the name is empty', () => {

@@ -25,7 +25,8 @@
     "nameRequiredAlert": "名前が入力されていません",
     "goToBack": "裏面へ進む",
     "jobEngineer": "エンジニア",
-    "jobIndividualDeveloper": "個人開発者"
+    "jobIndividualDeveloper": "個人開発者",
+    "jobBlankOption": "未選択"
   },
   "backForm": {
     "title": "裏面",
