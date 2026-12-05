@@ -252,3 +252,19 @@
 - 切り出したタスク: CLAUDE.md に「commit 前に `git diff --cached --stat` で対象タスクのファイルだけがステージされていることを確認する」を追加
 - 解決日: 2026-11-29
 - 解決内容: CLAUDE.md の commit ルールを追記。4-3c のコミットで整合を回復する
+
+## P-019: 実機向け Release ビルドが「module map file ... not found」「No such module 'Expo'」で失敗する
+- 記録日: 2026-12-05
+- 状態: 調査中
+- 発生箇所: Xcode でのビルド(W4 の準備中にユーザーが発見。スクリーンショット 2026-12-05 9.55.00 / 9.56.34)
+- 問題内容:
+  想定した動き: Xcode で Clean → Release 構成・実機(Any iOS Device / 栗田孟のiPhone, SDK iOS 26.5)でビルドが成功する
+  実際の動き: Build Failed・29 errors。DerivedData/sokumeishi-cexhfcjmhesmvbrgumewvexxprt/Build/Products/Release-iphoneos/ 配下の
+  EXConstants / Expo / ExpoAsset / ExpoFileSystem / ExpoFont / ExpoHead / ExpoImagePicker / ExpoKeepAwake / ExpoLinking /
+  ExpoLocalization / ExpoMediaLibrary / ExpoModulesCore / ExpoSplashScreen の .modulemap が not found(Compiling bridging header と
+  ExpoModulesProvider.swift の両方)、「No such module 'Expo'」、「Command SwiftGeneratePch emitted errors but did not return a nonzero exit code」
+- 再現手順:
+  1. Xcode で Clean(9:53)後、Release 構成・実機を宛先にしてビルド
+- 原因調査: (4-5 で実施)
+- 特定した原因: (調査中)
+- 切り出したタスク: 4-5(調査)
