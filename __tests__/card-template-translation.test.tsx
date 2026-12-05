@@ -85,6 +85,24 @@ describe('card headings (TemplateSet) translation', () => {
 
       expect(screen.queryAllByText('ポートフォリオ').length).toBe(0);
     });
+
+    it('keeps the current name/job sizes and spacing on the vertical template front (Template 1, P-022)', () => {
+      useCardStore.getState().setPersonalInfo({ jobTitle: 'Engineer' });
+      fillCardAndGoToPreview(1);
+
+      expect(screen.getAllByText('山田太郎')[0]).toHaveStyle({ marginTop: 12, fontSize: 20 });
+      expect(screen.getAllByText('Taro Yamada')[0]).toHaveStyle({ marginTop: 4, fontSize: 14 });
+      expect(screen.getAllByText('Engineer')[0]).toHaveStyle({ fontSize: 18 });
+    });
+
+    it('keeps the current name/job sizes and spacing on the horizontal template front (Template 4, P-022)', () => {
+      useCardStore.getState().setPersonalInfo({ jobTitle: 'Engineer' });
+      fillCardAndGoToPreview(4);
+
+      expect(screen.getAllByText('山田太郎')[0]).toHaveStyle({ marginTop: 8, fontSize: 20 });
+      expect(screen.getAllByText('Taro Yamada')[0]).toHaveStyle({ marginTop: 4, fontSize: 10 });
+      expect(screen.getAllByText('Engineer')[0]).toHaveStyle({ marginTop: 6, fontSize: 14 });
+    });
   });
 
   describe('en (requirements.md §3.3 wording)', () => {
@@ -128,6 +146,24 @@ describe('card headings (TemplateSet) translation', () => {
       fillCardAndGoToPreview(4);
 
       expect(screen.queryAllByText('山田太郎').length).toBe(0);
+    });
+
+    it('moves the English name up and swaps the name/job sizes on the vertical template front (Template 1, P-022)', () => {
+      useCardStore.getState().setPersonalInfo({ nameJa: '山田太郎', jobTitle: 'Engineer' });
+      fillCardAndGoToPreview(1);
+
+      expect(screen.queryAllByText('山田太郎').length).toBe(0);
+      expect(screen.getAllByText('Taro Yamada')[0]).toHaveStyle({ marginTop: 12, fontSize: 18 });
+      expect(screen.getAllByText('Engineer')[0]).toHaveStyle({ fontSize: 14 });
+    });
+
+    it('moves the English name up and swaps the name/job sizes on the horizontal template front (Template 4, P-022)', () => {
+      useCardStore.getState().setPersonalInfo({ nameJa: '山田太郎', jobTitle: 'Engineer' });
+      fillCardAndGoToPreview(4);
+
+      expect(screen.queryAllByText('山田太郎').length).toBe(0);
+      expect(screen.getAllByText('Taro Yamada')[0]).toHaveStyle({ marginTop: 8, fontSize: 14 });
+      expect(screen.getAllByText('Engineer')[0]).toHaveStyle({ fontSize: 10 });
     });
   });
 });

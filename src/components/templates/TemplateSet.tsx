@@ -34,6 +34,7 @@ export function BackTemplate(props: Props & { careerPortfolio?: string; portfoli
 
 function Front1({ orientation, personalInfo, socialLinks, contacts, templateId }: Props) {
   const { i18n } = useTranslation();
+  const isEn = i18n.language === 'en';
   const id = templateIdFromIdStr(templateId);
   const frontBg = getFrontBackgroundByTemplateId(id);
   const profileImageUri = resolveProfileImageUri(personalInfo.profileImage, FileSystem.documentDirectory);
@@ -46,13 +47,13 @@ function Front1({ orientation, personalInfo, socialLinks, contacts, templateId }
           ) : (
             <View style={[styles.avatar, { backgroundColor: '#ddd' }]} />
           )}
-          <Text style={styles.nameJa}>{i18n.language === 'en' ? '' : personalInfo.nameJa}</Text>
-          <Text style={styles.nameEn}>{personalInfo.nameEn}</Text>
+          {isEn ? null : <Text style={styles.nameJa}>{personalInfo.nameJa}</Text>}
+          <Text style={[styles.nameEn, isEn ? { marginTop: 12, fontSize: 18 } : null]}>{personalInfo.nameEn}</Text>
           {personalInfo.jobTitle ? (
             <Text
               style={[
                 styles.job,
-                styles.jobLarge, // テンプレート1〜3では職業の文字サイズを1.5倍に
+                isEn ? null : styles.jobLarge, // 英語表示では職業の文字サイズを1.5倍にしない(名前と入れ替え)
                 id === 2 ? { marginTop: 18 } : null, // テンプレート2のみ職業の上に 10px 追加
               ]}
             >
@@ -116,6 +117,7 @@ function Back1({ orientation, techStack, careerPortfolio, portfolioLinks, templa
 // Horizontal templates (4-6): distinct layout
 function FrontH({ orientation, personalInfo, socialLinks, templateId }: Props) {
   const { i18n } = useTranslation();
+  const isEn = i18n.language === 'en';
   const tId = templateIdFromIdStr(templateId);
   const frontBg = getFrontBackgroundByTemplateId(tId);
   const isT5 = tId === 5;
@@ -131,10 +133,25 @@ function FrontH({ orientation, personalInfo, socialLinks, templateId }: Props) {
             ) : (
               <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: '#ddd' }} />
             )}
-            <Text style={[styles.nameJa, { marginTop: 8, textAlign: 'center' }]}>{i18n.language === 'en' ? '' : personalInfo.nameJa}</Text>
-            <Text style={[styles.nameEn, { textAlign: 'center', fontSize: 10, color: isT5 ? '#000' : undefined }]}>{personalInfo.nameEn}</Text>
+            {isEn ? null : (
+              <Text style={[styles.nameJa, { marginTop: 8, textAlign: 'center' }]}>{personalInfo.nameJa}</Text>
+            )}
+            <Text
+              style={[
+                styles.nameEn,
+                { textAlign: 'center', fontSize: isEn ? 14 : 10, color: isT5 ? '#000' : undefined },
+                isEn ? { marginTop: 8 } : null,
+              ]}
+            >
+              {personalInfo.nameEn}
+            </Text>
             {personalInfo.jobTitle ? (
-              <Text style={[styles.job, { marginTop: 6, textAlign: 'center', color: isT5 ? '#FFFFFF' : undefined }]}>
+              <Text
+                style={[
+                  styles.job,
+                  { marginTop: 6, textAlign: 'center', color: isT5 ? '#FFFFFF' : undefined, fontSize: isEn ? 10 : 14 },
+                ]}
+              >
                 {personalInfo.jobTitle}
               </Text>
             ) : null}
