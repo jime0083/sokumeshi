@@ -103,6 +103,18 @@ describe('card headings (TemplateSet) translation', () => {
       expect(screen.getAllByText('Taro Yamada')[0]).toHaveStyle({ marginTop: 4, fontSize: 10 });
       expect(screen.getAllByText('Engineer')[0]).toHaveStyle({ marginTop: 6, fontSize: 14 });
     });
+
+    it('does not bold the English name on the vertical template front (Template 1, P-023)', () => {
+      fillCardAndGoToPreview(1);
+
+      expect(screen.getAllByText('Taro Yamada')[0]).not.toHaveStyle({ fontWeight: '700' });
+    });
+
+    it('does not bold the English name on the horizontal template front (Template 4, P-023)', () => {
+      fillCardAndGoToPreview(4);
+
+      expect(screen.getAllByText('Taro Yamada')[0]).not.toHaveStyle({ fontWeight: '700' });
+    });
   });
 
   describe('en (requirements.md §3.3 wording)', () => {
@@ -162,7 +174,23 @@ describe('card headings (TemplateSet) translation', () => {
       fillCardAndGoToPreview(4);
 
       expect(screen.queryAllByText('山田太郎').length).toBe(0);
-      expect(screen.getAllByText('Taro Yamada')[0]).toHaveStyle({ marginTop: 8, fontSize: 14 });
+      expect(screen.getAllByText('Taro Yamada')[0]).toHaveStyle({ marginTop: 8, fontSize: 11 });
+      expect(screen.getAllByText('Engineer')[0]).toHaveStyle({ fontSize: 10 });
+    });
+
+    it('bolds the English name at 18pt on the vertical template front (Template 1, P-023)', () => {
+      useCardStore.getState().setPersonalInfo({ nameJa: '山田太郎', jobTitle: 'Engineer' });
+      fillCardAndGoToPreview(1);
+
+      expect(screen.getAllByText('Taro Yamada')[0]).toHaveStyle({ fontWeight: '700', fontSize: 18 });
+      expect(screen.getAllByText('Engineer')[0]).toHaveStyle({ fontSize: 14 });
+    });
+
+    it('bolds the English name and shrinks it to 11pt on the horizontal template front (Template 4, P-023)', () => {
+      useCardStore.getState().setPersonalInfo({ nameJa: '山田太郎', jobTitle: 'Engineer' });
+      fillCardAndGoToPreview(4);
+
+      expect(screen.getAllByText('Taro Yamada')[0]).toHaveStyle({ fontWeight: '700', fontSize: 11 });
       expect(screen.getAllByText('Engineer')[0]).toHaveStyle({ fontSize: 10 });
     });
   });

@@ -48,7 +48,7 @@ function Front1({ orientation, personalInfo, socialLinks, contacts, templateId }
             <View style={[styles.avatar, { backgroundColor: '#ddd' }]} />
           )}
           {isEn ? null : <Text style={styles.nameJa}>{personalInfo.nameJa}</Text>}
-          <Text style={[styles.nameEn, isEn ? { marginTop: 12, fontSize: 18 } : null]}>{personalInfo.nameEn}</Text>
+          <Text style={[styles.nameEn, isEn ? { marginTop: 12, fontSize: 18, fontWeight: '700' } : null]}>{personalInfo.nameEn}</Text>
           {personalInfo.jobTitle ? (
             <Text
               style={[
@@ -139,8 +139,8 @@ function FrontH({ orientation, personalInfo, socialLinks, templateId }: Props) {
             <Text
               style={[
                 styles.nameEn,
-                { textAlign: 'center', fontSize: isEn ? 14 : 10, color: isT5 ? '#000' : undefined },
-                isEn ? { marginTop: 8 } : null,
+                { textAlign: 'center', fontSize: isEn ? 11 : 10, color: isT5 ? '#000' : undefined },
+                isEn ? { marginTop: 8, fontWeight: '700' } : null,
               ]}
             >
               {personalInfo.nameEn}
