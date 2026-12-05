@@ -42,6 +42,7 @@ export default function TemplateSelectScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const setTemplate = useCardStore((s) => s.setTemplate);
+  const setPersonalInfo = useCardStore((s) => s.setPersonalInfo);
   const [langModal, setLangModal] = useState(false);
 
   return (
@@ -93,7 +94,7 @@ export default function TemplateSelectScreen() {
               <Text style={{ fontSize: 16 }}>日本語</Text>
             </Pressable>
             <View style={{ height: 1, backgroundColor: '#eee' }} />
-            <Pressable onPress={() => { i18n.changeLanguage('en'); persistLanguage('en'); setLangModal(false); }} style={{ paddingVertical: 14, paddingHorizontal: 16 }}>
+            <Pressable onPress={() => { i18n.changeLanguage('en'); persistLanguage('en'); setPersonalInfo({ nameJa: '' }); setLangModal(false); }} style={{ paddingVertical: 14, paddingHorizontal: 16 }}>
               <Text style={{ fontSize: 16 }}>English</Text>
             </Pressable>
           </View>

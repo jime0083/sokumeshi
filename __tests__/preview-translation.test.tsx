@@ -45,7 +45,10 @@ function goToPreview() {
   renderRouter('./app', { initialUrl: '/templates' });
 
   fireEvent.press(screen.getByText(i18n.t('templateSelect.templateName', { number: 1 })));
-  fireEvent.changeText(screen.getByPlaceholderText(i18n.t('frontForm.nameJa')), '山田太郎');
+  const nameJaField = screen.queryByPlaceholderText(i18n.t('frontForm.nameJa'));
+  if (nameJaField) {
+    fireEvent.changeText(nameJaField, '山田太郎');
+  }
   fireEvent.changeText(screen.getByPlaceholderText(i18n.t('frontForm.nameEn')), 'Taro Yamada');
   fireEvent.press(screen.getByText(i18n.t('frontForm.goToBack')));
   fireEvent.press(screen.getByText(i18n.t('backForm.create')));

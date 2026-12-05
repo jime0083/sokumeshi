@@ -91,6 +91,19 @@ describe('front / back screens translation', () => {
       alertSpy.mockRestore();
     });
 
+    it('shows the Japanese name field and still requires it even when the English name is filled (P-021)', () => {
+      const alertSpy = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+      renderRouter('./app', { initialUrl: '/front' });
+
+      expect(screen.getByPlaceholderText('氏名（日本語）')).toBeTruthy();
+      fireEvent.changeText(screen.getByPlaceholderText('氏名（英語）'), 'Taro Yamada');
+      fireEvent.press(screen.getByText('裏面へ進む'));
+
+      expect(alertSpy).toHaveBeenCalledWith('名前が入力されていません');
+      expect(screen).toHavePathname('/front');
+      alertSpy.mockRestore();
+    });
+
     it('shows the current back-screen wording', () => {
       renderRouter('./app', { initialUrl: '/back' });
 
@@ -137,6 +150,16 @@ describe('front / back screens translation', () => {
 
       expect(alertSpy).toHaveBeenCalledWith('Please enter your name');
       alertSpy.mockRestore();
+    });
+
+    it('hides the Japanese name field and goes to back with only the English name filled (P-021)', () => {
+      renderRouter('./app', { initialUrl: '/front' });
+
+      expect(screen.queryByPlaceholderText('Name (Japanese)')).toBeNull();
+      fireEvent.changeText(screen.getByPlaceholderText('Name (English)'), 'Taro Yamada');
+      fireEvent.press(screen.getByText('Go to back side'));
+
+      expect(screen).toHavePathname('/back');
     });
 
     it('shows the English back-screen wording', () => {

@@ -58,13 +58,15 @@ export default function FrontFormScreen() {
         <Text style={{ marginTop: 8, color: '#1e88e5' }}>{t('frontForm.pickFromLibrary')}</Text>
       </Pressable>
 
-      <TextInput
-        placeholder={t('frontForm.nameJa')}
-        value={draft.personalInfo.nameJa}
-        onChangeText={(v) => setPersonalInfo({ nameJa: v })}
-        style={{ borderWidth: 1, borderColor: '#ccc', borderRadius: 8, padding: 12, marginTop: 16, backgroundColor: '#fff', color: '#000' }}
-        placeholderTextColor="#666"
-      />
+      {i18n.language !== 'en' && (
+        <TextInput
+          placeholder={t('frontForm.nameJa')}
+          value={draft.personalInfo.nameJa}
+          onChangeText={(v) => setPersonalInfo({ nameJa: v })}
+          style={{ borderWidth: 1, borderColor: '#ccc', borderRadius: 8, padding: 12, marginTop: 16, backgroundColor: '#fff', color: '#000' }}
+          placeholderTextColor="#666"
+        />
+      )}
       <TextInput
         placeholder={t('frontForm.nameEn')}
         value={draft.personalInfo.nameEn}
@@ -114,7 +116,9 @@ export default function FrontFormScreen() {
       <Pressable
         onPress={() => {
           const { nameJa, nameEn } = draft.personalInfo;
-          if (!nameJa || !nameEn) {
+          const isEnglish = i18n.language === 'en';
+          const missingName = isEnglish ? !nameEn : !nameJa || !nameEn;
+          if (missingName) {
             Alert.alert(t('frontForm.nameRequiredAlert'));
             return;
           }

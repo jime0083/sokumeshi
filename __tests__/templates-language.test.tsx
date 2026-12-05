@@ -35,4 +35,23 @@ describe('templates screen language selection', () => {
 
     expect(await AsyncStorage.getItem(LANGUAGE_STORAGE_KEY)).toBe('en');
   });
+
+  it('clears the draft Japanese name when English is selected, and leaves it when Japanese is selected (P-021)', async () => {
+    useCardStore.getState().setPersonalInfo({ nameJa: '山田太郎', nameEn: 'Taro Yamada' });
+
+    renderRouter('./app', { initialUrl: '/templates' });
+
+    fireEvent.press(screen.getByText('Language ▾'));
+    fireEvent.press(screen.getByText('English'));
+
+    await waitFor(() => expect(screen.getByText('Template 1')).toBeTruthy());
+    expect(useCardStore.getState().draft.personalInfo.nameJa).toBe('');
+    expect(useCardStore.getState().draft.personalInfo.nameEn).toBe('Taro Yamada');
+
+    fireEvent.press(screen.getByText('Language ▾'));
+    fireEvent.press(screen.getByText('日本語'));
+
+    await waitFor(() => expect(screen.getByText('テンプレート1')).toBeTruthy());
+    expect(useCardStore.getState().draft.personalInfo.nameJa).toBe('');
+  });
 });

@@ -21,7 +21,10 @@ function fillCardAndGoToPreview(templateNumber: number, { withPortfolioLinks = t
 
   const templateLabel = i18n.t('templateSelect.templateName', { number: templateNumber });
   fireEvent.press(screen.getByText(templateLabel));
-  fireEvent.changeText(screen.getByPlaceholderText(i18n.t('frontForm.nameJa')), '山田太郎');
+  const nameJaField = screen.queryByPlaceholderText(i18n.t('frontForm.nameJa'));
+  if (nameJaField) {
+    fireEvent.changeText(nameJaField, '山田太郎');
+  }
   fireEvent.changeText(screen.getByPlaceholderText(i18n.t('frontForm.nameEn')), 'Taro Yamada');
   fireEvent.press(screen.getByText(i18n.t('frontForm.goToBack')));
 
@@ -65,6 +68,18 @@ describe('card headings (TemplateSet) translation', () => {
       expect(screen.getAllByText('ポートフォリオ').length).toBeGreaterThan(0);
     });
 
+    it('shows the Japanese name on the vertical template front (Template 1, P-021)', () => {
+      fillCardAndGoToPreview(1);
+
+      expect(screen.getAllByText('山田太郎').length).toBeGreaterThan(0);
+    });
+
+    it('shows the Japanese name on the horizontal template front (Template 4, P-021)', () => {
+      fillCardAndGoToPreview(4);
+
+      expect(screen.getAllByText('山田太郎').length).toBeGreaterThan(0);
+    });
+
     it('hides the portfolio heading when there are no portfolio links', () => {
       fillCardAndGoToPreview(1, { withPortfolioLinks: false });
 
@@ -99,6 +114,20 @@ describe('card headings (TemplateSet) translation', () => {
       fillCardAndGoToPreview(1, { withPortfolioLinks: false });
 
       expect(screen.queryAllByText('Portfolio').length).toBe(0);
+    });
+
+    it('does not show the Japanese name on the vertical template front (Template 1, P-021)', () => {
+      useCardStore.getState().setPersonalInfo({ nameJa: '山田太郎' });
+      fillCardAndGoToPreview(1);
+
+      expect(screen.queryAllByText('山田太郎').length).toBe(0);
+    });
+
+    it('does not show the Japanese name on the horizontal template front (Template 4, P-021)', () => {
+      useCardStore.getState().setPersonalInfo({ nameJa: '山田太郎' });
+      fillCardAndGoToPreview(4);
+
+      expect(screen.queryAllByText('山田太郎').length).toBe(0);
     });
   });
 });
