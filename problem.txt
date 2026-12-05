@@ -255,7 +255,7 @@
 
 ## P-019: 実機向け Release ビルドが「module map file ... not found」「No such module 'Expo'」で失敗する
 - 記録日: 2026-12-05
-- 状態: 調査中
+- 状態: 解決済み
 - 発生箇所: Xcode でのビルド(W4 の準備中にユーザーが発見。スクリーンショット 2026-12-05 9.55.00 / 9.56.34)
 - 問題内容:
   想定した動き: Xcode で Clean → Release 構成・実機(Any iOS Device / 栗田孟のiPhone, SDK iOS 26.5)でビルドが成功する
@@ -265,6 +265,11 @@
   ExpoModulesProvider.swift の両方)、「No such module 'Expo'」、「Command SwiftGeneratePch emitted errors but did not return a nonzero exit code」
 - 再現手順:
   1. Xcode で Clean(9:53)後、Release 構成・実機を宛先にしてビルド
-- 原因調査: (4-5 で実施)
-- 特定した原因: (調査中)
-- 切り出したタスク: 4-5(調査)
+- 原因調査(4-5・2026-12-05): ユーザーから「xcworkspace ではなく xcodeproj を開いていた」と連絡。コマンドラインで
+  `-workspace ios/sokumeishi.xcworkspace` の Release/iphoneos ビルドは成功、`-project ios/sokumeishi.xcodeproj` では依存グラフが
+  sokumeishi の1ターゲットのみ(Pods を含まない)となり、同じ13モジュールの module map not found と no such module 'Expo' を再現
+- 特定した原因: CocoaPods 構成のため Pods を含む .xcworkspace を開く必要があるところ、.xcodeproj を直接開いてビルドした(手順の誤り)。
+  改修による設定崩れではない(4-1・1-4 の pbxproj 差分も確認)
+- 切り出したタスク: 4-5(調査・完了)、docs/manual-checklist.md に「必ず .xcworkspace を開く」を明記
+- 解決日: 2026-12-05
+- 解決内容: 修正タスク不要。チェックリストのインストール手順に注意書きを追加

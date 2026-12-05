@@ -18,7 +18,9 @@ v1.04(本改修版)を実機の iPhone にインストールし、requirements.m
 
 ## 実機へのインストール手順(単一の手順)
 
-1. Xcode 26 で `ios/sokumeishi.xcworkspace` を開く(`.xcodeproj` ではなく `.xcworkspace` を開く。CocoaPods 管理のため)。
+1. Xcode 26 で `ios/sokumeishi.xcworkspace` を開く。
+   ⚠️ `sokumeishi.xcodeproj` を開くと「module map file ... not found」「No such module 'Expo'」でビルドに失敗する(P-019)。
+   必ず白いアイコンの `.xcworkspace` を開き、開いたら Product → Clean Build Folder を一度実行する。
 2. 確認対象の実機 iPhone を Mac に USB または Wi-Fi で接続する。Xcode 上部のスキーム選択の右側にあるデバイス選択から、
    その実機を選ぶ。
 3. 実行構成を Release にする。手順: 「Product メニュー → Scheme → Edit Scheme...」を開き、左側の「Run」を選択し、
