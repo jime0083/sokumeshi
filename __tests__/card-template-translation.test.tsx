@@ -165,7 +165,7 @@ describe('card headings (TemplateSet) translation', () => {
       fillCardAndGoToPreview(1);
 
       expect(screen.queryAllByText('山田太郎').length).toBe(0);
-      expect(screen.getAllByText('Taro Yamada')[0]).toHaveStyle({ marginTop: 12, fontSize: 18 });
+      expect(screen.getAllByText('Taro Yamada')[0]).toHaveStyle({ fontSize: 18 });
       expect(screen.getAllByText('Engineer')[0]).toHaveStyle({ fontSize: 14 });
     });
 
@@ -182,8 +182,23 @@ describe('card headings (TemplateSet) translation', () => {
       useCardStore.getState().setPersonalInfo({ nameJa: '山田太郎', jobTitle: 'Engineer' });
       fillCardAndGoToPreview(1);
 
-      expect(screen.getAllByText('Taro Yamada')[0]).toHaveStyle({ fontWeight: '700', fontSize: 18 });
+      expect(screen.getAllByText('Taro Yamada')[0]).toHaveStyle({ fontWeight: '700', fontSize: 18, color: '#666' });
       expect(screen.getAllByText('Engineer')[0]).toHaveStyle({ fontSize: 14 });
+    });
+
+    it('reserves the same row heights as the ja layout on the vertical template front, keeping job/SNS position unchanged (Template 1, P-024)', () => {
+      useCardStore.getState().setPersonalInfo({ nameJa: '山田太郎', jobTitle: 'Engineer' });
+      fillCardAndGoToPreview(1);
+
+      // 不可視のスペーサーは VoiceOver から隠す(accessibilityElementsHidden)ため、
+      // クエリでは includeHiddenElements を指定して探す
+      const hiddenOption = { includeHiddenElements: true };
+      // ja の nameJa 行(marginTop 12・fontSize 20・fontWeight 600)と同じ高さを不可視のスペーサーで確保する
+      expect(screen.getByTestId('front1EnNameSpacer', hiddenOption)).toHaveStyle({ marginTop: 12, fontSize: 20, fontWeight: '600', opacity: 0 });
+      // ja の nameEn 行(marginTop 4・fontSize 14)は空きとして残す
+      expect(screen.getByTestId('front1EnNameEnSpacer', hiddenOption)).toHaveStyle({ marginTop: 4, fontSize: 14, opacity: 0 });
+      // ja の job 行(jobLarge・fontSize 18)と同じ高さを不可視のスペーサーで確保する
+      expect(screen.getByTestId('front1EnJobSpacer', hiddenOption)).toHaveStyle({ marginTop: 8, fontSize: 18, opacity: 0 });
     });
 
     it('bolds the English name and shrinks it to 11pt on the horizontal template front (Template 4, P-023)', () => {

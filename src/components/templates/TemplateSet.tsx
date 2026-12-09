@@ -47,18 +47,87 @@ function Front1({ orientation, personalInfo, socialLinks, contacts, templateId }
           ) : (
             <View style={[styles.avatar, { backgroundColor: '#ddd' }]} />
           )}
-          {isEn ? null : <Text style={styles.nameJa}>{personalInfo.nameJa}</Text>}
-          <Text style={[styles.nameEn, isEn ? { marginTop: 12, fontSize: 18, fontWeight: '700' } : null]}>{personalInfo.nameEn}</Text>
-          {personalInfo.jobTitle ? (
+          {isEn ? (
+            // P-024: 英語名を日本語名の行(同じ上余白・同じ行の高さ)に18・太字で上下中央に表示する。
+            // 不可視のスペーサー(ja と同じスタイル)で行の高さを確保し、職業・SNS/QR の位置を日本語表示と同じに保つ
+            <View style={{ width: '100%', position: 'relative' }}>
+              <Text
+                style={[styles.nameJa, { opacity: 0 }]}
+                accessibilityElementsHidden
+                testID="front1EnNameSpacer"
+              >
+                {' '}
+              </Text>
+              <View
+                style={{
+                  position: 'absolute',
+                  top: styles.nameJa.marginTop,
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <Text style={{ fontSize: 18, fontWeight: '700', color: styles.nameEn.color }}>{personalInfo.nameEn}</Text>
+              </View>
+            </View>
+          ) : (
+            <Text style={styles.nameJa}>{personalInfo.nameJa}</Text>
+          )}
+          {isEn ? (
+            // 日本語表示の英語名の行(上余白4・14pt の行の高さ)は空きとして残す
             <Text
-              style={[
-                styles.job,
-                isEn ? null : styles.jobLarge, // 英語表示では職業の文字サイズを1.5倍にしない(名前と入れ替え)
-                id === 2 ? { marginTop: 18 } : null, // テンプレート2のみ職業の上に 10px 追加
-              ]}
+              style={[styles.nameEn, { opacity: 0 }]}
+              accessibilityElementsHidden
+              testID="front1EnNameEnSpacer"
             >
-              {personalInfo.jobTitle}
+              {' '}
             </Text>
+          ) : (
+            <Text style={styles.nameEn}>{personalInfo.nameEn}</Text>
+          )}
+          {personalInfo.jobTitle ? (
+            isEn ? (
+              // 職業は日本語表示と同じ行の高さ(jobLarge 18pt)の中に 14 で上下中央に表示する
+              <View style={{ width: '100%', position: 'relative' }}>
+                <Text
+                  style={[
+                    styles.job,
+                    styles.jobLarge,
+                    id === 2 ? { marginTop: 18 } : null, // テンプレート2のみ職業の上に 10px 追加
+                    { opacity: 0 },
+                  ]}
+                  accessibilityElementsHidden
+                  testID="front1EnJobSpacer"
+                >
+                  {' '}
+                </Text>
+                <View
+                  style={{
+                    position: 'absolute',
+                    top: id === 2 ? 18 : styles.job.marginTop,
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  <Text style={{ fontSize: 14, color: styles.job.color }}>{personalInfo.jobTitle}</Text>
+                </View>
+              </View>
+            ) : (
+              <Text
+                style={[
+                  styles.job,
+                  styles.jobLarge,
+                  id === 2 ? { marginTop: 18 } : null, // テンプレート2のみ職業の上に 10px 追加
+                ]}
+              >
+                {personalInfo.jobTitle}
+              </Text>
+            )
           ) : null}
         </View>
         {/* Social icons + QR in 2x2 pairs with 20px top space */}
